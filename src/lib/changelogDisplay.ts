@@ -1,12 +1,27 @@
+import { safeChangelogHref, safeChangelogRoute } from './changelogLinks'
+import type { ChangelogLink } from '@/types/changelog'
+
 interface ReleaseSummaryInput {
   objective: string
   release_intent: string
   release_summary: string | null
 }
 
-export const changelogRouteHref = (route: string) => route
+export const changelogRouteHref = safeChangelogRoute
 
-export const displayChangelogRoutes = (routes: string[]) => [...new Set(routes.map(changelogRouteHref))]
+export const displayChangelogRoutes = (routes: unknown): string[] => Array.isArray(routes)
+  ? [...new Set(routes.map(changelogRouteHref).filter((route): route is string => route !== null))]
+  : []
+
+export const displayChangelogLinks = (links: unknown): ChangelogLink[] => Array.isArray(links)
+  ? links.flatMap(link => {
+    if (!link || typeof link !== 'object' || typeof link.label !== 'string')
+      return []
+    const url = safeChangelogHref(link.url)
+
+    return url ? [{ label: link.label, url }] : []
+  })
+  : []
 
 export const livePreviewLaunchPath = (item: {
   source: string
@@ -14,7 +29,7 @@ export const livePreviewLaunchPath = (item: {
 }) => (
   item.source === 'mcp_change_set'
   && item.preview?.compatible === true
-  && item.preview.launch_path?.startsWith('/review-preview/')
+  && safeChangelogRoute(item.preview.launch_path)?.startsWith('/review-preview/')
     ? item.preview.launch_path
     : null
 )

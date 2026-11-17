@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import ReleaseWorkCard from '@/components/changelog/ReleaseWorkCard.vue'
-import { displayChangelogRoutes, formatChangelogDate, shortChangelogCommit } from '@/lib/changelogDisplay'
+import { displayChangelogLinks, displayChangelogRoutes, formatChangelogDate, shortChangelogCommit } from '@/lib/changelogDisplay'
 import type { ChangelogData, LiveActivity, Person, Stage } from '@/types/changelog'
 import gymkidsWhiteLogoUrl from '@images/gymkids/white-logo.png'
 
@@ -477,7 +477,7 @@ onMounted(refreshAll)
                     <span>Проверка</span><b>{{ check }}</b>
                   </p>
                   <a
-                    v-for="link in item.links"
+                    v-for="link in displayChangelogLinks(item.links)"
                     :key="link.url"
                     :href="link.url"
                   >{{ link.label }}</a>
@@ -529,7 +529,7 @@ onMounted(refreshAll)
                     :href="route"
                   >{{ route }}</a>
                   <a
-                    v-for="link in item.links"
+                    v-for="link in displayChangelogLinks(item.links)"
                     :key="link.url"
                     :href="link.url"
                   >{{ link.label }}</a>
@@ -582,7 +582,7 @@ onMounted(refreshAll)
                     :href="route"
                   >{{ route }}</a>
                   <a
-                    v-for="link in event.links"
+                    v-for="link in displayChangelogLinks(event.links)"
                     :key="link.url"
                     :href="link.url"
                   >{{ link.label }}</a>
