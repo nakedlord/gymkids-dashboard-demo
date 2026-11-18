@@ -9,8 +9,9 @@ overrides:
   '@tiptap/core': 3.34.0
   prosemirror-view: 1.42.6
   rollup@>=4 <4.59.0: 4.64.2
-  picomatch@<2.3.2: 2.3.2
-  picomatch@>=4.0.0 <4.0.4: 4.0.7
+  picomatch@2: file:vendor/picomatch-2.3.2-gymkids.1.tgz
+  picomatch@4: file:vendor/picomatch-4.0.7-gymkids.1.tgz
+  fdir>picomatch: file:vendor/picomatch-4.0.7-gymkids.1.tgz
   immutable@>=4 <4.3.9: 4.3.9
   linkify-it@<=5.0.1: 5.0.2
   source-map-js@>=1 <1.2.2: 1.2.2
@@ -22,12 +23,6 @@ overrides:
   glob@>=13 <14.0.2: 14.0.2
 
 patchedDependencies:
-  picomatch@2.3.2:
-    hash: dec3ac64ca1e51d89ecffc55527e7f3a404889efffb3db98e82b9e33e638bb39
-    path: patches/picomatch@2.3.2.patch
-  picomatch@4.0.7:
-    hash: 74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b
-    path: patches/picomatch@4.0.7.patch
   rollup@4.64.2:
     hash: 95fafe3354bc19b57e235c752dce8090295aadebd6c01cd155da92b38d4a7061
     path: patches/rollup@4.64.2.patch
@@ -882,6 +877,16 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@gymkids-dashboard/picomatch@file:vendor/picomatch-2.3.2-gymkids.1.tgz':
+    resolution: {integrity: sha512-A938BjXLVcoXVsSqQ6dIvcawwAaYNv8HylqJsBKbQxQZXY4BdlY1e87SuvOc4KH4FD3KRyCaDBkc48wBrHLLzQ==, tarball: file:vendor/picomatch-2.3.2-gymkids.1.tgz}
+    version: 2.3.2-gymkids.1
+    engines: {node: '>=8.6'}
+
+  '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz':
+    resolution: {integrity: sha512-91dDOecV3tzpl5jfl+7ubVIOIv+XRxdsi2eSAAqBVXzfHzwpiqxXGw/vlxIM/Dzx6au/SSiF8cJxQIvVyzbakQ==, tarball: file:vendor/picomatch-4.0.7-gymkids.1.tgz}
+    version: 4.0.7-gymkids.1
+    engines: {node: '>=12'}
 
   '@humanwhocodes/config-array@0.13.0':
     resolution: {integrity: sha512-DZLEEqFWQFiyK6h5YIeynKx7JlvCYWL0cImfSRXZ9l4Sg2efkFGTuFf6vzXjK1cq6IYkU+Eg/JizXw+TD2vRNw==}
@@ -2925,9 +2930,10 @@ packages:
 
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
+    version: 6.5.0
     engines: {node: '>=12.0.0'}
     peerDependencies:
-      picomatch: 4.0.7
+      picomatch: ^3 || ^4
     peerDependenciesMeta:
       picomatch:
         optional: true
@@ -3809,14 +3815,6 @@ packages:
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
-
-  picomatch@2.3.2:
-    resolution: {integrity: sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==}
-    engines: {node: '>=8.6'}
-
-  picomatch@4.0.7:
-    resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
-    engines: {node: '>=12'}
 
   pinia@3.0.3:
     resolution: {integrity: sha512-ttXO/InUULUXkMHpTdp9Fj4hLpD/2AoJdmAbAeW2yu1iy1k+pkFekQXw5VpC0/5p51IOR/jDaDRfRWRnMMsGOA==}
@@ -5471,6 +5469,10 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
+  '@gymkids-dashboard/picomatch@file:vendor/picomatch-2.3.2-gymkids.1.tgz': {}
+
+  '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz': {}
+
   '@humanwhocodes/config-array@0.13.0':
     dependencies:
       '@humanwhocodes/object-schema': 2.0.3
@@ -5726,7 +5728,7 @@ snapshots:
       detect-libc: 2.1.2
       is-glob: 4.0.3
       node-addon-api: 7.1.1
-      picomatch: 4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz'
     optionalDependencies:
       '@parcel/watcher-android-arm64': 2.6.0
       '@parcel/watcher-darwin-arm64': 2.6.0
@@ -5756,7 +5758,7 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.10
       estree-walker: 2.0.2
-      picomatch: 4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz'
     optionalDependencies:
       rollup: 4.64.2(patch_hash=95fafe3354bc19b57e235c752dce8090295aadebd6c01cd155da92b38d4a7061)
 
@@ -6519,7 +6521,7 @@ snapshots:
       local-pkg: 1.2.1
       magic-string-ast: 0.7.1
       pathe: 2.0.3
-      picomatch: 4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz'
     optionalDependencies:
       vue: 3.5.43(typescript@5.9.3)
 
@@ -6655,7 +6657,7 @@ snapshots:
       alien-signals: 3.2.1
       muggle-string: 0.4.1
       path-browserify: 1.0.1
-      picomatch: 4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz'
     optionalDependencies:
       typescript: 5.9.3
 
@@ -6757,7 +6759,7 @@ snapshots:
   anymatch@3.1.3:
     dependencies:
       normalize-path: 3.0.0
-      picomatch: 2.3.2(patch_hash=dec3ac64ca1e51d89ecffc55527e7f3a404889efffb3db98e82b9e33e638bb39)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-2.3.2-gymkids.1.tgz'
 
   apexcharts@3.54.1:
     dependencies:
@@ -7840,9 +7842,9 @@ snapshots:
     dependencies:
       reusify: 1.1.0
 
-  fdir@6.5.0(picomatch@4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b)):
+  fdir@6.5.0(@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz):
     optionalDependencies:
-      picomatch: 4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz'
 
   fflate@0.8.3: {}
 
@@ -8462,7 +8464,7 @@ snapshots:
   micromatch@4.0.8:
     dependencies:
       braces: 3.0.3
-      picomatch: 2.3.2(patch_hash=dec3ac64ca1e51d89ecffc55527e7f3a404889efffb3db98e82b9e33e638bb39)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-2.3.2-gymkids.1.tgz'
 
   min-indent@1.0.1: {}
 
@@ -8730,10 +8732,6 @@ snapshots:
 
   picocolors@1.1.1: {}
 
-  picomatch@2.3.2(patch_hash=dec3ac64ca1e51d89ecffc55527e7f3a404889efffb3db98e82b9e33e638bb39): {}
-
-  picomatch@4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b): {}
-
   pinia@3.0.3(typescript@5.9.3)(vue@3.5.43(typescript@5.9.3)):
     dependencies:
       '@vue/devtools-api': 7.7.10
@@ -8913,7 +8911,7 @@ snapshots:
 
   readdirp@3.6.0:
     dependencies:
-      picomatch: 2.3.2(patch_hash=dec3ac64ca1e51d89ecffc55527e7f3a404889efffb3db98e82b9e33e638bb39)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-2.3.2-gymkids.1.tgz'
 
   readdirp@5.1.1: {}
 
@@ -9470,8 +9468,8 @@ snapshots:
 
   tinyglobby@0.2.17:
     dependencies:
-      fdir: 6.5.0(picomatch@4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b))
-      picomatch: 4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b)
+      fdir: 6.5.0(@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz'
 
   to-regex-range@5.0.1:
     dependencies:
@@ -9595,7 +9593,7 @@ snapshots:
       magic-string: 0.30.21
       mlly: 1.8.2
       pathe: 2.0.3
-      picomatch: 4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz'
       pkg-types: 1.3.1
       scule: 1.3.0
       strip-literal: 2.1.1
@@ -9650,7 +9648,7 @@ snapshots:
   unplugin-utils@0.3.2:
     dependencies:
       pathe: 2.0.3
-      picomatch: 4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz'
 
   unplugin-vue-components@0.27.5(@babel/parser@7.29.14)(rollup@4.64.2(patch_hash=95fafe3354bc19b57e235c752dce8090295aadebd6c01cd155da92b38d4a7061))(vue@3.5.43(typescript@5.9.3)):
     dependencies:
@@ -9701,7 +9699,7 @@ snapshots:
     dependencies:
       '@jridgewell/remapping': 2.3.5
       acorn: 8.19.0
-      picomatch: 4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz'
       webpack-virtual-modules: 0.6.2
 
   unrs-resolver@1.13.0:
@@ -9848,8 +9846,8 @@ snapshots:
   vite@7.3.7(@types/node@24.9.2)(sass@1.105.1)(tsx@4.20.6)(yaml@2.8.3):
     dependencies:
       esbuild: 0.28.2
-      fdir: 6.5.0(picomatch@4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b))
-      picomatch: 4.0.7(patch_hash=74dc8b5c79a7586ba206ed5b2a37481bf9d2a23ee67e2aa5d45fbaccf4292d6b)
+      fdir: 6.5.0(@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz)
+      picomatch: '@gymkids-dashboard/picomatch@file:vendor/picomatch-4.0.7-gymkids.1.tgz'
       postcss: 8.5.29
       rollup: 4.64.2(patch_hash=95fafe3354bc19b57e235c752dce8090295aadebd6c01cd155da92b38d4a7061)
       tinyglobby: 0.2.17
